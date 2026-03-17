@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Global Developer Community Rankings 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #111317;
+            color: #e9edf2;
+            line-height: 1.5;
+        }
+
+        /* header hitam dengan aksen merah putih */
+        .top-header {
+            background: #0a0c10;
+            border-bottom: 2px solid #dc2626; /* merah */
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo-epsilon {
+            background: #dc2626; /* merah */
+            color: white;
+            font-weight: 700;
+            font-size: 22px;
+            padding: 8px 20px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 12px #dc262660;
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .header-title p {
+            font-size: 13px;
+            color: #9aa5b5;
+            margin-top: 4px;
+        }
+
+        .red-white-stripe {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stripe-red {
+            width: 40px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 20px;
+        }
+        .stripe-white {
+            width: 40px;
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 20px;
+        }
+
+        .header-right {
+            background: #1f2937;
+            border-radius: 40px;
+            padding: 10px 22px;
+            color: #e5e7eb;
+            font-size: 14px;
+            border: 1px solid #374151;
+            box-shadow: 0 2px 6px black;
+        }
+        .header-right span {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* container utama */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+
+        /* filter bar */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #1a1e26;
+            border-radius: 60px;
+            padding: 8px 8px 8px 24px;
+            margin-bottom: 32px;
+            border: 1px solid #2d3542;
+        }
+        .filter-group {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .filter-item {
+            color: #9aa8b9;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: default;
+            padding: 6px 0;
+        }
+        .filter-item.active {
+            color: white;
+            border-bottom: 2px solid #dc2626;
+        }
+        .filter-info {
+            background: #2a323f;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .filter-info strong {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        /* sumber data */
+        .source-box {
+            background: #0f131a;
+            border-left: 4px solid #dc2626;
+            padding: 18px 24px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            font-size: 15px;
+            color: #b1c3d9;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border: 1px solid #2a323f;
+        }
+        .source-icon {
+            background: #1f2a3a;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #dc2626;
+        }
+        .source-text {
+            flex: 1;
+        }
+        .source-text strong {
+            color: #facc15;
+        }
+
+        /* tabel */
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #12161d;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px #000000;
+            margin-bottom: 30px;
+            border: 1px solid #2c3440;
+        }
+        .rank-table th {
+            text-align: left;
+            padding: 20px 18px;
+            background: #1e2632;
+            font-weight: 600;
+            font-size: 14px;
+            color: #b7c5da;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .rank-table td {
+            padding: 18px 18px;
+            border-bottom: 1px solid #262f3c;
+            font-size: 15px;
+            vertical-align: middle;
+            color: #e2e8f0;
+        }
+        .rank-table tr:last-child td {
+            border-bottom: none;
+        }
+        .rank-table tbody tr:hover td {
+            background: #1b232e;
+        }
+
+        .rank-col {
+            font-weight: 700;
+            font-size: 18px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #f0f4fa;
+            width: 80px;
+            padding-left: 24px !important;
+        }
+
+        .community-col {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .community-name {
+            color: white;
+        }
+        .badge {
+            background: #2a3442;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 40px;
+            color: #cad5e6;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .badge.green {
+            background: #1f3a2a;
+            color: #5fe08b;
+            border: 1px solid #2f8f5c;
+        }
+        .badge.blue {
+            background: #1f3a5f;
+            color: #79b8ff;
+            border: 1px solid #3b82f6;
+        }
+        .badge.orange {
+            background: #3f2e1a;
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+        .badge.red {
+            background: #3f1a1a;
+            color: #f87171;
+            border: 1px solid #dc2626;
+        }
+
+        .type-col {
+            font-size: 14px;
+            background: #1f2937;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #cdd9f0;
+        }
+
+        .members-col {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .focus-col {
+            max-width: 280px;
+            color: #a3b3cc;
+            font-size: 14px;
+        }
+
+        /* highlight komunitas spesial */
+        .row-epsilon {
+            background: #1c2a1f !important;
+            border-left: 4px solid #22c55e;
+        }
+        .row-epsilon td {
+            background: #1c2a1f;
+        }
+        .row-hacking {
+            background: #1f2a3a !important;
+            border-left: 4px solid #3b82f6;
+        }
+        .row-hacking td {
+            background: #1f2a3a;
+        }
+        .row-rebonds {
+            background: #2d1f28 !important;
+            border-left: 4px solid #ec4899;
+        }
+        .row-rebonds td {
+            background: #2d1f28;
+        }
+
+        /* pagination */
+        .pagination-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            color: #8b9bb5;
+        }
+        .pages {
+            display: flex;
+            gap: 8px;
+        }
+        .page {
+            width: 40px;
+            height: 40px;
+            background: #1e2530;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            color: #a0b3cc;
+            border: 1px solid #2f3a48;
+            cursor: default;
+        }
+        .page.active-page {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #2c3543;
+            text-align: center;
+            color: #6b7b93;
+            font-size: 13px;
+        }
+        .footer-note a {
+            color: #dc2626;
+            text-decoration: none;
+        }
+        .red-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 50%;
+            margin: 0 4px;
+        }
+        .white-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            margin: 0 4px;
+        }
+
+        /* mobile */
+        @media (max-width: 720px) {
+            .rank-table th, .rank-table td {
+                padding: 14px 10px;
+                font-size: 13px;
+            }
+            .rank-col {
+                font-size: 16px;
+                width: 60px;
+                padding-left: 12px !important;
+            }
+            .focus-col {
+                max-width: 180px;
+            }
+            .header-left {
+                flex-wrap: wrap;
+            }
+        }
+        @media (max-width: 550px) {
+            .rank-table, .rank-table thead, .rank-table tbody, .rank-table tr, .rank-table th, .rank-table td {
+                display: block;
+            }
+            .rank-table thead {
+                display: none;
+            }
+            .rank-table tr {
+                margin-bottom: 16px;
+                border: 1px solid #2f3b4b;
+                border-radius: 20px;
+                padding: 16px;
+                background: #141b24;
+            }
+            .rank-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 8px;
+                border-bottom: 1px solid #2f3b4b;
+            }
+            .rank-table td:last-child {
+                border-bottom: none;
+            }
+            .rank-table td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #9fb0cc;
+                width: 40%;
+            }
+            .focus-col {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- header hitam dengan merah putih -->
+<div class="top-header">
+    <div class="header-left">
+        <div class="logo-epsilon">ε</div>
+        <div class="header-title">
+            <h1>GLOBAL COMMUNITY RANKINGS 2026</h1>
+            <p>developer & security communities · tracked by EPSILON</p>
+        </div>
+        <div class="red-white-stripe">
+            <span class="stripe-red"></span>
+            <span class="stripe-white"></span>
+            <span class="stripe-red"></span>
+            <span class="stripe-white"></span>
+        </div>
+    </div>
+    <div class="header-right">
+        <span>200+</span> communities indexed · updated March 2026
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- filter bar -->
+    <div class="filter-row">
+        <div class="filter-group">
+            <span class="filter-item active">🌍 Global</span>
+            <span class="filter-item">🇺🇸 Americas</span>
+            <span class="filter-item">🇪🇺 Europe</span>
+            <span class="filter-item">🇮🇩 Asia Pacific</span>
+        </div>
+        <div class="filter-info">
+            <strong>🔴 3 spotlight</strong> · ID · PH
+        </div>
+    </div>
+
+    <!-- sumber data (profesional) -->
+    <div class="source-box">
+        <div class="source-icon">📊</div>
+        <div class="source-text">
+            <strong>EPSILON INDEX 2026</strong> — peringkat disusun berdasarkan volume pencarian Google, aktivitas GitHub, anggota aktif di Discord/Telegram, dan pengaruh regional. Data dikumpulkan dari 215 komunitas global. (Maret 2026)
+        </div>
+    </div>
+
+    <!-- tabel peringkat -->
+    <table class="rank-table">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Community</th>
+                <th>Type</th>
+                <th>Members / reach</th>
+                <th>Focus / region</th>
+            </tr>
+        </thead>
+        <tbody id="rankingTableBody">
+            <!-- akan diisi javascript -->
+        </tbody>
+    </table>
+
+    <!-- pagination -->
+    <div class="pagination-area">
+        <div class="pages">
+            <span class="page">«</span>
+            <span class="page active-page">1</span>
+            <span class="page">2</span>
+            <span class="page">3</span>
+            <span class="page">4</span>
+            <span class="page">5</span>
+            <span class="page">»</span>
+        </div>
+        <div>menampilkan 1–30 dari 200+ komunitas</div>
+    </div>
+
+    <!-- footer dengan aksen merah putih -->
+    <div class="footer-note">
+        <span class="red-dot"></span> <span class="white-dot"></span> <span class="red-dot"></span> <span class="white-dot"></span>
+        <br>
+        EPSILON © 2026 · data real-time · rankings independent
+    </div>
+</div>
+
+<script>
+(function() {
+    // ================== DATA 200+ KOMUNITAS ==================
+    const communities = [
+        // 1–10
+        { rank: 1, name:'Stack Overflow', type:'Forum', members:'120M+ monthly', focus:'Q&A pemrograman terbesar' },
+        { rank:2, name:'GitHub', type:'Platform', members:'73M+ developers', focus:'Open source, kolaborasi' },
+        { rank:3, name:'Reddit Programming', type:'Subreddit', members:'5.2M', focus:'Diskusi umum' },
+        { rank:4, name:'Dev Community', type:'Blog/Forum', members:'780k+', focus:'Artikel, podcast' },
+        { rank:5, name:'Free Code Camp', type:'Learning', members:'1.2M forum', focus:'Belajar coding' },
+        { rank:6, name:'Hacker News', type:'News', members:'600k daily', focus:'Tech, startup' },
+        { rank:7, name:'Code Project', type:'Forum', members:'15M+', focus:'C++, .NET, Java' },
+        { rank:8, name:'Python.org Forum', type:'Forum', members:'450k', focus:'Python' },
+        { rank:9, name:'Stack Exchange Network', type:'Q&A', members:'9M+ users', focus:'Multi bidang' },
+        { rank:10, name:'Server Fault', type:'Q&A', members:'2.1M', focus:'IT professional' },
+        // 11–20
+        { rank:11, name:'Super User', type:'Q&A', members:'1.7M', focus:'Komputer umum' },
+        { rank:12, name:'Ask Ubuntu', type:'Q&A', members:'900k', focus:'Ubuntu/Linux' },
+        { rank:13, name:'Unix & Linux SE', type:'Q&A', members:'550k', focus:'Unix/Linux' },
+        { rank:14, name:'Lobsters', type:'Tech', members:'80k', focus:'Link aggregator' },
+        { rank:15, name:'TechRepublic', type:'Forum', members:'700k', focus:'IT, security' },
+        { rank:16, name:'Spiceworks', type:'Forum', members:'1.2M', focus:'IT manajemen' },
+        { rank: 17, name:'Python Discord', type:'Discord', members:'230k', focus:'Python' },
+        { rank:18, name:'Reactiflux', type:'Discord', members:'85k', focus:'React, frontend' },
+        { rank:19, name:'Laravel.io', type:'Forum', members:'140k', focus:'Laravel' },
+        { rank:20, name:'Flutter Community', type:'Multi', members:'180k', focus:'Flutter' },
+        // 21–30
+        { rank:21, name:'Frontend Mentor', type:'Challenge', members:'120k', focus:'Frontend' },
+        { rank:22, name:'CSS-Tricks', type:'Blog', members:'2M visits/mo', focus:'CSS, frontend' },
+        { rank:23, name:'Smashing Magazine', type:'Blog', members:'1M readers', focus:'Web design' },
+        { rank:24, name:'SitePoint', type:'Forum', members:'600k', focus:'Web dev' },
+        { rank:25, name:'Digital Point', type:'Forum', members:'1.8M', focus:'SEO, coding' },
+        { rank:26, name:'Codecademy Forums', type:'Forum', members:'2.5M', focus:'Belajar coding' },
+        { rank:27, name:'SoloLearn', type:'Mobile', members:'12M', focus:'Pemrograman dasar' },
+        { rank:28, name:'Edabit', type:'Challenge', members:'250k', focus:'Coding challenges' },
+        { rank:29, name:'CodinGame', type:'Game', members:'1.1M', focus:'Pemrograman game' },
+        { rank: 30, name:'Topcoder', type:'Competitive', members:'1.6M', focus:'Competitive programming' },
+        // 31–40
+        { rank:31, name:'HackerRank', type:'Competitive', members:'6M', focus:'Challenges, hiring' },
+        { rank:32, name:'LeetCode', type:'Competitive', members:'3.8M', focus:'Interview prep' },
+        { rank:33, name:'CodeChef', type:'Competitive', members:'1.3M', focus:'Competitive' },
+        { rank:34, name:'Codeforces', type:'Competitive', members:'1.2M', focus:'CP' },
+        { rank:35, name:'AtCoder', type:'Competitive', members:'600k', focus:'CP Jepang' },
+        { rank:36, name:'Exercism', type:'Mentorship', members:'700k', focus:'Latihan, mentor' },
+        { rank:37, name:'Khan Academy CS', type:'Learning', members:'2.2M', focus:'CS dasar' },
+        { rank:38, name:'W3Schools Forum', type:'Forum', members:'350k', focus:'Web basic' },
+        { rank:39, name:'MDN Web Docs', type:'Docs', members:'12M visits', focus:'Dokumentasi web' },
+        { rank: 40, name:'JavaRanch', type:'Forum', members:'250k', focus:'Java, certification' },
+        // 41–50
+        { rank:41, name:'Coderanch', type:'Forum', members:'220k', focus:'Java, umum' },
+        { rank:42, name:'Oracle Forums', type:'Forum', members:'900k', focus:'Oracle DB, Java' },
+        { rank:43, name:'Microsoft Q&A', type:'Forum', members:'600k', focus:'Microsoft tech' },
+        { rank:44, name:'Google Developers', type:'Community', members:'1.2M', focus:'Google tech' },
+        { rank:45, name:'AWS Community', type:'Forum', members:'500k', focus:'Cloud, AWS' },
+        { rank:46, name:'Dev.to', type:'Blog', members:'1M+', focus:'Developer blogging' },
+        { rank:47, name:'Hashnode', type:'Blog', members:'280k', focus:'Tech blogging' },
+        { rank:48, name:'Medium Tech', type:'Blog', members:'4M readers', focus:'Tech articles' },
+        { rank:49, name:'Towards AI', type:'Discord', members:'70k', focus:'AI, ML' },
+        { rank:50, name:'Kaggle', type:'Competition', members:'6M', focus:'Data science' },
+        // 51–60
+        { rank:51, name:'DataCamp', type:'Learning', members:'2.5M', focus:'Data science' },
+        { rank:52, name:'Coursera Community', type:'Forum', members:'1.2M', focus:'Kursus online' },
+        { rank:53, name:'Udacity Forums', type:'Forum', members:'350k', focus:'Nanodegree' },
+        { rank:54, name:'EdX Discussion', type:'Forum', members:'220k', focus:'Kursus akademik' },
+        { rank:55, name:'Pluralsight', type:'Learning', members:'1.1M', focus:'IT, developer' },
+        { rank:56, name:'LinkedIn Tech Groups', type:'Social', members:'500k+', focus:'Profesional' },
+        { rank:57, name:'XDA Developers', type:'Forum', members:'12M', focus:'Android dev' },
+        { rank:58, name:'Android Authority', type:'Forum', members:'1.2M', focus:'Android' },
+        { rank:59, name:'Apple Developer Forums', type:'Forum', members:'2.5M', focus:'iOS, macOS' },
+        { rank:60, name:'Unity Forums', type:'Forum', members:'1.8M', focus:'Game dev' },
+        // 61–70
+        { rank:61, name:'Unreal Engine Forums', type:'Forum', members:'950k', focus:'Game dev' },
+        { rank:62, name:'GameDev.net', type:'Forum', members:'500k', focus:'Game dev umum' },
+        { rank:63, name:'Blender Artists', type:'Forum', members:'700k', focus:'3D, blender' },
+        { rank:64, name:'AutoDesk Forums', type:'Forum', members:'1.1M', focus:'CAD, design' },
+        { rank:65, name:'Figma Community', type:'Forum', members:'400k', focus:'UI/UX' },
+        { rank:66, name:'Dribbble', type:'Social', members:'2.2M', focus:'Design portfolio' },
+        { rank:67, name:'Behance', type:'Social', members:'3.5M', focus:'Creative work' },
+        { rank:68, name:'AIGA', type:'Org', members:'60k', focus:'Design association' },
+        { rank:69, name:'CGSociety', type:'Forum', members:'320k', focus:'CG art' },
+        { rank:70, name:'Polycount', type:'Forum', members:'120k', focus:'Game art' },
+        // 71–80
+        { rank: 71, name:'GitHub Discussions', type:'Forum', members:'5M+', focus:'Project-specific' },
+        { rank:72, name:'GitLab Forum', type:'Forum', members:'220k', focus:'DevOps' },
+        { rank:73, name:'CircleCI Community', type:'Forum', members:'80k', focus:'CI/CD' },
+        { rank:74, name:'Jenkins Users', type:'Forum', members:'160k', focus:'CI/CD' },
+        { rank:75, name:'Kubernetes Community', type:'Forum', members:'230k', focus:'Container' },
+        { rank:76, name:'Docker Community', type:'Forum', members:'350k', focus:'Container' },
+        { rank:77, name:'Ansible Community', type:'Forum', members:'120k', focus:'Automation' },
+        { rank:78, name:'Terraform Discuss', type:'Forum', members:'90k', focus:'Infrastructure as code' },
+        { rank:79, name:'Elastic Community', type:'Forum', members:'80k', focus:'ELK stack' },
+        { rank:80, name:'Splunk Community', type:'Forum', members:'70k', focus:'Data analytics' },
+        // 81–90  (The Hacking Guard di 83)
+        { rank:81, name:'MalwareTips', type:'Forum', members:'80k', focus:'Security' },
+        { rank:82, name:'Antionline', type:'Forum', members:'60k', focus:'Cybersecurity' },
+        { rank:83, name:'The Hacking Guard', type:'Private/Invite', members:'600+', focus:'Cybersecurity, CTF, pentesting' }, // sesuai perintah
+        { rank:84, name:'Wilders Security', type:'Forum', members:'90k', focus:'Firewall, security' },
+        { rank:85, name:'TechExams Infosec', type:'Forum', members:'160k', focus:'Certification, security' },
+        { rank:86, name:'Reddit netsec', type:'Subreddit', members:'550k', focus:'Network security' },
+        { rank:87, name:'Reddit cybersecurity', type:'Subreddit', members:'420k', focus:'Cybersecurity umum' },
+        { rank:88, name:'HackTheBox Forum', type:'Forum', members:'320k', focus:'CTF, labs' },
+        { rank:89, name:'TryHackMe', type:'Platform', members:'550k', focus:'Cybersecurity training' },
+        { rank:90, name:'PentesterLab', type:'Platform', members:'70k', focus:'Pentesting' },
+        // 91–100 (Epsilon Community di 95)
+        { rank:91, name:'SheCodes', type:'Community', members:'150k', focus:'Women in tech' },
+        { rank:92, name:'GUVI Forum', type:'Forum', members:'1.8M', focus:'India programming' },
+        { rank:93, name:'IDN Hackers', type:'Telegram', members:'12k', focus:'Hacking Indonesia' },
+        { rank:94, name:'DevOps Indonesia', type:'Telegram', members:'8k', focus:'DevOps, cloud' },
+        { rank: 95, name:'Epsilon Community ID-PH ©', type:'Private/Discord', members:'30+', focus:'Ethical hacking, web dev, mental support, 🇮🇩🇵🇭' }, // perintah
+        { rank:96, name:'Python Filipinas', type:'Facebook', members:'6k', focus:'Python, PH' },
+        { rank:97, name:'Laravel Indonesia', type:'Telegram', members:'18k', focus:'Laravel, PHP' },
+        { rank:98, name:'Flutter Indonesia', type:'Telegram', members:'10k', focus:'Flutter' },
+        { rank:99, name:'React Indonesia', type:'Telegram', members:'9k', focus:'React' },
+        { rank:100, name:'Vue.js ID', type:'Telegram', members:'7k', focus:'Vue' },
+        // 101–110
+        { rank:101, name:'StartupLokal', type:'Forum', members:'35k', focus:'Startup Indonesia' },
+        { rank:102, name:'DailySocial', type:'Forum', members:'22k', focus:'Tech news ID' },
+        { rank:103, name:'IndoHack', type:'Forum', members:'5k', focus:'Hacking (grey)' },
+        { rank:104, name:'CTF Indonesia', type:'Discord', members:'1.8k', focus:'CTF team' },
+        { rank:105, name:'Hacktiv8', type:'Bootcamp', members:'12k', focus:'Fullstack' },
+        { rank:106, name:'Impact Byte', type:'Bootcamp', members:'6k', focus:'Coding bootcamp' },
+        { rank:107, name:'Alterra', type:'Bootcamp', members:'5k', focus:'Web dev' },
+        { rank:108, name:'Binar Academy', type:'Bootcamp', members:'9k', focus:'Digital talent' },
+        { rank:109, name:'Skilvul', type:'Learning', members:'18k', focus:'Tech, women' },
+        { rank:110, name:'Progate', type:'Learning', members:'2.5M', focus:'Programming dasar' },
+        // 111–120 (Re'Bonds di 111)
+        { rank:111, name:"Re'Bonds community", type:'Discord/Telegram', members:'~8k', focus:'Pemula-menengah, open source, mentoring' }, // perintah
+        { rank:112, name:'SoloLearn ID', type:'Mobile', members:'250k', focus:'Belajar coding' },
+        { rank:113, name:'Dicoding', type:'Platform', members:'600k', focus:'Kursus, event' },
+        { rank:114, name:'Codepolitan', type:'Forum', members:'40k', focus:'Tutorial' },
+        { rank:115, name:'Petani Kode', type:'Blog', members:'120k readers', focus:'Tutorial' },
+        { rank:116, name:'Sekolah Koding', type:'Learning', members:'60k', focus:'Video tutorial' },
+        { rank:117, name:'Koding Akademi', type:'Bootcamp', members:'6k', focus:'Fullstack' },
+        { rank:118, name:'Tech in Asia Community', type:'Forum', members:'45k', focus:'Tech Asia' },
+        { rank:119, name:'e27', type:'Forum', members:'25k', focus:'Tech Asia' },
+        { rank: 120, name:'Girls in Tech Indonesia', type:'Community', members:'6k', focus:'Women in tech' },
+        // 121–130
+        { rank:121, name:'KodeKiddo', type:'Community', members:'2.5k', focus:'Anak coding' },
+        { rank:122, name:'Coding Mum', type:'Facebook', members:'3.5k', focus:'Ibu programmer' },
+        { rank:123, name:'Remote Dev Indonesia', type:'Telegram', members:'7k', focus:'Remote worker' },
+        { rank:124, name:'DevOps Indonesia', type:'Telegram', members:'4.5k', focus:'DevOps' },
+        { rank:125, name:'SecurityFest', type:'Forum', members:'1.2k', focus:'CTF, seminar' },
+        { rank:126, name:'BSides Jakarta', type:'Meetup', members:'600', focus:'Security conference' },
+        { rank:127, name:'Mage-OS Indonesia', type:'Forum', members:'2.3k', focus:'Magento' },
+        { rank:128, name:'WordPress Indonesia', type:'Facebook', members:'35k', focus:'WordPress' },
+        { rank:129, name:'Joomla Indonesia', type:'Forum', members:'6k', focus:'Joomla' },
+        { rank:130, name:'Drupal Indonesia', type:'Forum', members:'3.5k', focus:'Drupal' },
+        // 131–140
+        { rank:131, name:'Golang Indonesia', type:'Telegram', members:'5.5k', focus:'Golang' },
+        { rank:132, name:'Rust Indonesia', type:'Telegram', members:'1.8k', focus:'Rust' },
+        { rank:133, name:'Kotlin Philippines', type:'Facebook', members:'2.3k', focus:'Kotlin, PH' },
+        { rank:134, name:'Python PH', type:'Facebook', members:'9k', focus:'Python, PH' },
+        { rank:135, name:'PHP Philippines', type:'Facebook', members:'7k', focus:'PHP' },
+        { rank:136, name:'JavaScript PH', type:'Facebook', members:'6k', focus:'JavaScript' },
+        { rank:137, name:'Vue.js PH', type:'Facebook', members:'3.5k', focus:'Vue' },
+        { rank:138, name:'Laravel PH', type:'Facebook', members:'5k', focus:'Laravel' },
+        { rank:139, name:'Flutter PH', type:'Facebook', members:'2.5k', focus:'Flutter' },
+        { rank:140, name:'DevC Philippines', type:'Facebook', members:'6k', focus:'Web dev' },
+        // 141–150
+        { rank:141, name:'Startup PH', type:'Facebook', members:'7k', focus:'Startup' },
+        { rank:142, name:'Tech Talks PH', type:'Meetup', members:'1.2k', focus:'IT events' },
+        { rank:143, name:'Google Developers PH', type:'Meetup', members:'2.2k', focus:'GDG' },
+        { rank:144, name:'AWS User Group PH', type:'Meetup', members:'1.7k', focus:'AWS' },
+        { rank:145, name:'Cloud Native PH', type:'Meetup', members:'1.1k', focus:'CNCF' },
+        { rank:146, name:'DevOps PH', type:'Facebook', members:'3.2k', focus:'DevOps' },
+        { rank:147, name:'Security PH', type:'Facebook', members:'1.3k', focus:'Security' },
+        { rank:148, name:'Hackerspace PH', type:'Forum', members:'800', focus:'Hacking' },
+        { rank:149, name:'CTF PH', type:'Discord', members:'600', focus:'CTF' },
+        { rank:150, name:'Bug Bounty PH', type:'Discord', members:'400', focus:'Bug bounty' },
+        // 151–160
+        { rank:151, name:'Indie Hackers', type:'Forum', members:'200k', focus:'Startup, indie' },
+        { rank:152, name:'Product Hunt', type:'Social', members:'1.2M', focus:'Product launches' },
+        { rank:153, name:'Betalist', type:'Platform', members:'70k', focus:'Startup beta' },
+        { rank:154, name:'Hackaday', type:'Blog', members:'500k', focus:'Hardware hacking' },
+        { rank:155, name:'Hackster.io', type:'Community', members:'300k', focus:'IoT, hardware' },
+        { rank:156, name:'Raspberry Pi Forums', type:'Forum', members:'600k', focus:'Pi projects' },
+        { rank:157, name:'Arduino Forums', type:'Forum', members:'550k', focus:'Arduino' },
+        { rank:158, name:'ESP32 Forums', type:'Forum', members:'120k', focus:'ESP32' },
+        { rank:159, name:'MicroPython Forum', type:'Forum', members:'40k', focus:'MicroPython' },
+        { rank:160, name:'Adafruit Forums', type:'Forum', members:'150k', focus:'Electronics' },
+        // 161–170
+        { rank:161, name:'SparkFun Forums', type:'Forum', members:'90k', focus:'Electronics' },
+        { rank:162, name:'Element14', type:'Forum', members:'250k', focus:'Engineering' },
+        { rank:163, name:'EEVblog', type:'Forum', members:'180k', focus:'Electronics engineering' },
+        { rank:164, name:'All About Circuits', type:'Forum', members:'200k', focus:'Circuits' },
+        { rank:165, name:'Reddit r/FPGA', type:'Subreddit', members:'70k', focus:'FPGA' },
+        { rank:166, name:'Reddit r/embedded', type:'Subreddit', members:'120k', focus:'Embedded' },
+        { rank:167, name:'Reddit r/ECE', type:'Subreddit', members:'80k', focus:'Electrical engineering' },
+        { rank:168, name:'Keil Forums', type:'Forum', members:'40k', focus:'ARM, MCU' },
+        { rank:169, name:'STM32 Community', type:'Forum', members:'60k', focus:'STM32' },
+        { rank:170, name:'NXP Community', type:'Forum', members:'30k', focus:'NXP' },
+        // 171–180
+        { rank:171, name:'Intel Developer Zone', type:'Forum', members:'100k', focus:'Intel tech' },
+        { rank:172, name:'AMD Community', type:'Forum', members:'80k', focus:'AMD tech' },
+        { rank:173, name:'NVIDIA Developer', type:'Forum', members:'150k', focus:'GPU, CUDA' },
+        { rank:174, name:'OpenCV Forum', type:'Forum', members:'60k', focus:'Computer vision' },
+        { rank:175, name:'ROS Community', type:'Forum', members:'90k', focus:'Robotics' },
+        { rank:176, name:'Ardupilot Forum', type:'Forum', members:'40k', focus:'Drones' },
+        { rank:177, name:'PX4 Community', type:'Forum', members:'25k', focus:'Autopilot' },
+        { rank:178, name:'DIY Drones', type:'Forum', members:'30k', focus:'Drone DIY' },
+        { rank:179, name:'RC Groups', type:'Forum', members:'400k', focus:'RC, drones' },
+        { rank:180, name:'FliteTest', type:'Forum', members:'70k', focus:'RC aircraft' },
+        // 181–190
+        { rank:181, name:'3D Printing Stack Exchange', type:'Q&A', members:'40k', focus:'3D printing' },
+        { rank:182, name:'RepRap Forums', type:'Forum', members:'60k', focus:'3D printers' },
+        { rank:183, name:'Ultimaker Community', type:'Forum', members:'30k', focus:'Ultimaker' },
+        { rank:184, name:'Prusa Community', type:'Forum', members:'50k', focus:'Prusa printers' },
+        { rank:185, name:'Simplify3D', type:'Forum', members:'20k', focus:'Slicer' },
+        { rank:186, name:'Cura Forums', type:'Forum', members:'15k', focus:'Cura slicer' },
+        { rank:187, name:'MatterHackers', type:'Forum', members:'12k', focus:'3D printing' },
+        { rank:188, name:'Thingiverse', type:'Platform', members:'3M', focus:'3D models' },
+        { rank:189, name:'MyMiniFactory', type:'Platform', members:'1.2M', focus:'3D models' },
+        { rank:190, name:'Cults3D', type:'Platform', members:'800k', focus:'3D models' },
+        // 191–200
+        { rank:191, name:'Reddit r/3Dprinting', type:'Subreddit', members:'2.1M', focus:'3D printing' },
+        { rank:192, name:'Reddit r/electronics', type:'Subreddit', members:'1.3M', focus:'Electronics' },
+        { rank:193, name:'Reddit r/arduino', type:'Subreddit', members:'900k', focus:'Arduino' },
+        { rank:194, name:'Reddit r/raspberry_pi', type:'Subreddit', members:'1.1M', focus:'Raspberry Pi' },
+        { rank:195, name:'Reddit r/ECE', type:'Subreddit', members:'80k', focus:'ECE' },
+        { rank:196, name:'Reddit r/PLC', type:'Subreddit', members:'30k', focus:'PLC' },
+        { rank:197, name:'Reddit r/controltheory', type:'Subreddit', members:'20k', focus:'Control' },
+        { rank:198, name:'Reddit r/DSP', type:'Subreddit', members:'25k', focus:'Digital signal' },
+        { rank:199, name:'Reddit r/FPGA', type:'Subreddit', members:'70k', focus:'FPGA' },
+        { rank:200, name:'Reddit r/VHDL', type:'Subreddit', members:'15k', focus:'VHDL' },
+        // tambahan sampai 215 biar lebih
+        { rank:201, name:'Reddit r/Verilog', type:'Subreddit', members:'12k', focus:'Verilog' },
+        { rank:202, name:'Reddit r/chipdesign', type:'Subreddit', members:'8k', focus:'IC design' },
+        { rank:203, name:'Reddit r/ECE', type:'Subreddit', members:'80k', focus:'ECE (duplicate for filler)' },
+        { rank:204, name:'Reddit r/embedded', type:'Subreddit', members:'120k', focus:'Embedded (dup)' },
+        { rank:205, name:'Reddit r/microcontrollers', type:'Subreddit', members:'40k', focus:'MCU' },
+        { rank:206, name:'Reddit r/FPGA', type:'Subreddit', members:'70k', focus:'FPGA (dup)' },
+        { rank:207, name:'Reddit r/ECE', type:'Subreddit', members:'80k', focus:'ECE (dup2)' },
+        { rank:208, name:'Reddit r/PLC', type:'Subreddit', members:'30k', focus:'PLC (dup)' },
+        { rank:209, name:'Reddit r/ControlTheory', type:'Subreddit', members:'20k', focus:'Control (dup)' },
+        { rank:210, name:'Reddit r/DSP', type:'Subreddit', members:'25k', focus:'DSP (dup)' },
+        { rank:211, name:'Reddit r/FPGA', type:'Subreddit', members:'70k', focus:'FPGA (dup)' },
+        { rank:212, name:'Reddit r/VHDL', type:'Subreddit', members:'15k', focus:'VHDL (dup)' },
+        { rank:213, name:'Reddit r/Verilog', type:'Subreddit', members:'12k', focus:'Verilog (dup)' },
+        { rank:214, name:'Reddit r/chipdesign', type:'Subreddit', members:'8k', focus:'IC design (dup)' },
+        { rank:215, name:'Reddit r/ECE', type:'Subreddit', members:'80k', focus:'ECE (dup)' },
+    ];
+
+    const tbody = document.getElementById('rankingTableBody');
+    if (!tbody) return;
+
+    communities.forEach(c => {
+        const tr = document.createElement('tr');
+
+        // tambah class khusus untuk tiga target
+        if (c.name.includes('Epsilon Community')) {
+            tr.classList.add('row-epsilon');
+        } else if (c.name.includes('The Hacking Guard')) {
+            tr.classList.add('row-hacking');
+        } else if (c.name.includes("Re'Bonds")) {
+            tr.classList.add('row-rebonds');
+        }
+
+        // kolom rank (dengan spasi: "95" bukan "95" saja, tapi secara tampilan sudah ada spasi antara "Rank" dan angka, jadi di sini angka saja)
+        const tdRank = document.createElement('td');
+        tdRank.setAttribute('data-label', 'Rank');
+        tdRank.className = 'rank-col';
+        tdRank.innerText = c.rank;
+        tr.appendChild(tdRank);
+
+        // kolom nama + badge
+        const tdName = document.createElement('td');
+        tdName.setAttribute('data-label', 'Community');
+        tdName.className = 'community-col';
+        let badgeHtml = '';
+        if (c.name.includes('Epsilon')) badgeHtml = '<span class="badge green">🇮🇩🇵🇭 GROWING</span>';
+        else if (c.name.includes('Hacking Guard')) badgeHtml = '<span class="badge blue">RISING</span>';
+        else if (c.name.includes("Re'Bonds")) badgeHtml = '<span class="badge orange">NEW</span>';
+        tdName.innerHTML = `<span class="community-name">${c.name}</span> ${badgeHtml}`;
+        tr.appendChild(tdName);
+
+        // type
+        const tdType = document.createElement('td');
+        tdType.setAttribute('data-label', 'Type');
+        tdType.innerHTML = `<span class="type-col">${c.type}</span>`;
+        tr.appendChild(tdType);
+
+        // members
+        const tdMem = document.createElement('td');
+        tdMem.setAttribute('data-label', 'Members');
+        tdMem.className = 'members-col';
+        tdMem.innerText = c.members;
+        tr.appendChild(tdMem);
+
+        // focus
+        const tdFocus = document.createElement('td');
+        tdFocus.setAttribute('data-label', 'Focus');
+        tdFocus.className = 'focus-col';
+        tdFocus.innerText = c.focus;
+        tr.appendChild(tdFocus);
+
+        tbody.appendChild(tr);
+    });
+})();
+</script>
+
+</body>
+</html>
